@@ -9,6 +9,7 @@ public class ScoreManager : MonoBehaviour
     //現在のスコア
     private int score = 0;
 
+
     //シングルトン　このスクリプトがアタッチされているオブジェクトがシーン内で複数存在しないことを保証する
     public static ScoreManager Instance { get; private set; }
 
@@ -42,6 +43,12 @@ public class ScoreManager : MonoBehaviour
         score += addScore;
         //scoreはint型で、scoreTextはString型なので、scoreをString型に変換してからscoreTextに代入する必要がある
         scoreText.text = score.ToString();
+
+         // スコアが10以上になったらゲームクリア
+        if (score >= 10)
+        {
+            GameManager.Instance.ShowGameClear();
+        }
     }
 }
 
